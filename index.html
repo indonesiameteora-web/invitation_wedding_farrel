@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#11100f" />
+  <meta name="description" content="The Wedding of Farrel & Ica — Minggu, 13 September 2026" />
+  <title>The Wedding of Farrel & Ica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#11100f;
+      --paper:#efe5d9;
+      --paper-2:#e6d8ca;
+      --wine:#6f4636;
+      --gold:#c4a27e;
+      --muted:#bcb2a7;
+      --line:rgba(239,229,217,.28);
+      --glass:rgba(17,16,15,.76);
+      --radius:24px;
+      --serif:"Cormorant Garamond", Georgia, serif;
+      --sans:"Montserrat", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:#0a0909}
+    body{margin:0;background:#0a0909;color:var(--paper);font-family:var(--sans);font-weight:300;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(circle at 50% 20%,#6b4b3d 0,#171312 52%,#070707 100%)}
+    .site{width:min(100%,480px);margin:0 auto;background:var(--ink);min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.45);overflow:hidden}
+    .section{position:relative;padding:78px 26px 74px;text-align:center}
+    .section-dark{background:#11100f}
+    .section-warm{background:linear-gradient(180deg,#221b18 0,#12100f 100%)}
+    .eyebrow{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:0 0 11px;display:block;width:100%;text-align:center}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:.01em}
+    h2{font-size:39px;line-height:1.02;margin:0 auto 15px;text-align:center}
+    h3{font-size:29px;line-height:1.05;margin-bottom:9px}
+    p{font-size:11.5px;line-height:1.82;color:#ded6ce;text-align:center;max-width:360px;margin-left:auto;margin-right:auto}
+    .rule{display:flex;align-items:center;gap:14px;margin:0 auto 22px;color:var(--paper);max-width:360px}
+    .rule:before,.rule:after{content:"";height:1px;flex:1;background:var(--line)}
+    .rule span{font-family:var(--serif);font-size:23px;line-height:1;white-space:nowrap}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.show{opacity:1;transform:none}
+    .btn{appearance:none;border:1px solid rgba(239,229,217,.55);background:rgba(17,16,15,.22);color:var(--paper);border-radius:999px;padding:11px 18px;font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:.25s ease;min-height:42px}
+    .btn:hover{background:var(--paper);color:var(--ink)}
+    .btn-solid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+    .btn-wide{width:100%}
+    .section > .reveal > p:not(.eyebrow):not(.verse):not(.bismillah){max-width:360px}
+
+    /* Hero */
+    .hero{height:100svh;min-height:650px;position:relative;display:grid;place-items:end center;padding:34px 22px 42px;isolation:isolate;background:#191513}
+    .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+    .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(7,7,7,.08) 8%,rgba(7,7,7,.18) 38%,rgba(7,7,7,.84) 100%)}
+    .hero:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 34%,transparent 0 32%,rgba(0,0,0,.18) 70%)}
+    .hero-content{text-align:center;width:100%;max-width:356px}
+    .hero-kicker{font-size:9px;letter-spacing:.42em;text-transform:uppercase;margin-bottom:12px}
+    .hero h1{font-size:54px;line-height:.9;margin:0 0 9px;text-shadow:0 2px 26px rgba(0,0,0,.35)}
+    .hero-date{font-family:var(--serif);font-size:16px;line-height:1.35;letter-spacing:.07em;margin-bottom:18px;color:#f7efe8}
+    .guest-card{width:min(100%,320px);margin:0 auto 15px;padding:14px 16px 13px;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}
+    .guest-card small{display:block;font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:#d4cbc4;margin-bottom:5px}
+    .guest-name{font-family:var(--serif);font-size:20px;line-height:1.15;color:#fff}
+    .greeting-section{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+    /* Quran + carousel */
+    .bismillah{font-family:var(--serif);font-size:30px;line-height:1.5;color:#f6ede4;margin:0 auto 16px;text-align:center}
+    .verse-section{text-align:center}
+    .verse{font-family:var(--serif);font-size:18.5px;line-height:1.6;color:#f3e9df;margin:0 auto 13px;text-align:center;max-width:365px}
+    .verse-ref{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;margin:0 auto}
+    .carousel-wrap{margin:30px -26px 0;overflow:hidden}
+    .carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 28px 4px;scrollbar-width:none}
+    .carousel::-webkit-scrollbar{display:none}
+    .carousel figure{margin:0;flex:0 0 78%;height:430px;border-radius:22px;overflow:hidden;scroll-snap-align:center;background:#2b2623;position:relative}
+    .carousel img{width:100%;height:100%;object-fit:cover;display:block}
+    .dots{display:flex;gap:5px;justify-content:center;margin-top:15px}
+    .dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.25);transition:.25s}
+    .dot.active{width:18px;border-radius:8px;background:var(--paper)}
+
+    /* Bride / Groom */
+    .profile{padding:0 0 32px;display:flex;flex-direction:column;align-items:center}
+    .profile + .profile{padding-top:20px}
+    .portrait{height:560px;border-radius:26px;overflow:hidden;position:relative;margin:0 auto 18px;background:#2a2522}
+    .portrait img{width:100%;height:100%;object-fit:cover}
+    .portrait:after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(12,11,10,.78))}
+    .profile-name{font-size:36px;line-height:1.02;margin:0 auto 9px;max-width:340px}
+    .profile-copy{font-size:10.5px;line-height:1.75;margin:0 auto;color:#cfc5bc;text-align:center;max-width:330px}
+    .amp{font-family:var(--serif);font-size:40px;text-align:center;color:var(--gold);margin:2px 0 22px}
+
+    /* Countdown */
+    .countdown-bg{background:linear-gradient(rgba(10,9,9,.63),rgba(10,9,9,.78)),url('assets/gallery-03.webp') center/cover no-repeat;min-height:550px;display:flex;flex-direction:column;justify-content:center}
+    .countdown{text-align:center;display:flex;flex-direction:column;align-items:center}
+    .countdown h2{font-size:44px;line-height:1;margin-bottom:0;max-width:none}
+    .counter{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px}
+    .counter-item{padding:17px 4px;border:1px solid rgba(255,255,255,.18);background:rgba(7,7,7,.28);backdrop-filter:blur(4px);border-radius:18px}
+    .counter-item strong{display:block;font-family:var(--serif);font-size:30px;font-weight:500}
+    .counter-item span{font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:#c9c0b8}
+
+    /* Location */
+    .event-card{border:1px solid rgba(239,229,217,.17);padding:24px 20px;border-radius:22px;background:rgba(255,255,255,.035);margin:20px auto 0;text-align:center;max-width:370px;width:100%}
+    .event-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 20px}
+    .event-time{padding:16px 12px;border-radius:16px;background:#1b1816;text-align:center}
+    .event-time span{display:block;font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+    .event-time strong{font-family:var(--serif);font-size:21px;font-weight:500}
+    .venue{font-family:var(--serif);font-size:24px;line-height:1.15;margin-bottom:5px}
+
+    /* Forms */
+    .form{display:grid;gap:13px;margin:22px auto 0;max-width:360px}
+    #rsvp .form{gap:15px;margin-top:24px}
+    #rsvp .form > div{display:grid;gap:7px}
+    #rsvp label{margin-bottom:1px}
+    #rsvp .radio-row{margin-top:1px}
+    #wishes .form > div{display:grid;gap:7px}
+    #wishes label{margin-bottom:1px}
+    label{font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:#c7bdb4;text-align:center;display:block}
+    input,select,textarea{width:100%;border:1px solid rgba(239,229,217,.22);background:rgba(255,255,255,.035);border-radius:14px;color:#fff;padding:13px 14px;outline:none;font-family:var(--sans);font-size:12px;text-align:center}
+    input:focus,select:focus,textarea:focus{border-color:rgba(239,229,217,.65)}
+    textarea{min-height:120px;resize:vertical}
+    option{color:#111}
+    .radio-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .radio-card{position:relative}
+    .radio-card input{position:absolute;opacity:0}
+    .radio-card span{display:block;text-align:center;border:1px solid rgba(239,229,217,.22);padding:13px;border-radius:14px;font-size:10px;cursor:pointer}
+    .radio-card input:checked + span{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+    .toast{display:none;margin-top:11px;padding:12px 14px;border-radius:12px;background:rgba(196,162,126,.12);border:1px solid rgba(196,162,126,.35);font-size:10px;line-height:1.6;text-align:center}
+    .toast.show{display:block}
+
+    /* Gift */
+    .gift-box{border:1px solid rgba(239,229,217,.2);border-radius:22px;padding:22px;margin:20px auto 0;background:rgba(255,255,255,.035);max-width:360px;width:100%}
+    .account{display:none;margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+    .account.show{display:block}
+    .bank{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+    .account-number{font-family:var(--serif);font-size:30px;margin:8px 0 3px;letter-spacing:.05em}
+    .account-name{font-size:10px;color:#c5bbb2;text-align:center}
+    .copy-link{margin-top:14px}
+
+    /* Wishes */
+    .wish-list{margin:36px auto 0;display:grid;gap:14px;max-height:360px;overflow:auto;padding:8px 4px 0 0;max-width:360px;min-height:96px}
+    .wish{padding:15px 15px 13px;border-left:1px solid rgba(239,229,217,.28);background:rgba(255,255,255,.025);text-align:center;border-radius:0 16px 16px 0}
+    .wish strong{display:block;font-family:var(--serif);font-size:17px;font-weight:500;margin-bottom:4px}
+    .wish p{font-size:10px;line-height:1.65;margin:0;color:#bfb5ac;text-align:center}
+
+    /* Journey */
+    .journey-head{text-align:center;margin-bottom:26px;display:flex;flex-direction:column;align-items:center}
+    .journey-head .eyebrow,
+    .journey-head h2{width:100%;text-align:center}
+    .journey-slider-wrap{margin:0 -28px;overflow:hidden}
+    .journey-slider{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 26px 6px;scrollbar-width:none}
+    .journey-slider::-webkit-scrollbar{display:none}
+    .journey-item{flex:0 0 84%;scroll-snap-align:center;border:1px solid rgba(239,229,217,.14);border-radius:24px;overflow:hidden;background:rgba(255,255,255,.035)}
+    .journey-photo{overflow:hidden;background:#2a2522;display:flex;align-items:center;justify-content:center;padding:0}
+    .journey-photo img{width:100%;height:auto;display:block;object-fit:contain}
+    .journey-body{padding:17px 18px 19px;text-align:center}
+    .journey-year{font-family:var(--serif);font-size:28px;line-height:1.05;color:#f4eadf;margin-bottom:7px}
+    .journey-copy{font-size:10px;line-height:1.68;color:#bfb4aa;margin:0 auto;max-width:30ch}
+
+    .footer{padding:64px 24px 76px;text-align:center;background:#0d0c0b;display:flex;flex-direction:column;align-items:center}
+    .footer h2{font-size:44px;line-height:1;margin:0 auto 9px;max-width:none}
+    .footer .eyebrow{font-family:var(--sans);font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;display:block;width:100%;text-align:center}
+    .footer-date{font-family:var(--serif);font-size:18px;color:#cfc3b7;margin:0 auto}
+
+    .greeting-section .eyebrow,
+    .profile .eyebrow,
+    .countdown .eyebrow,
+    #location .eyebrow,
+    #gift .eyebrow,
+    .footer .eyebrow{margin-bottom:14px}
+    #location .reveal,
+    #gift .reveal{display:flex;flex-direction:column;align-items:center}
+
+    @media (min-width:700px){
+      body{padding:28px 0}
+      .site{border-radius:28px}
+      .hero{border-radius:28px 28px 0 0}
+    }
+    @media (max-width:420px){
+      .site{width:100%}
+      .section{padding:74px 22px 70px}
+      .hero{min-height:620px;padding:31px 20px 38px}
+      .hero-content{max-width:340px}
+      .hero h1{font-size:50px;margin-bottom:8px}
+      .hero-date{font-size:15px;margin-bottom:18px}
+      .guest-card{padding:13px 14px 12px;margin-bottom:15px}
+      .guest-name{font-size:19px}
+      h2{font-size:38px;margin-bottom:14px}
+      p{font-size:11px;line-height:1.78;max-width:330px}
+      .rule{margin-bottom:22px}
+      .bismillah{font-size:28px;margin-bottom:16px}
+      .verse{font-size:17.5px;line-height:1.58}
+      .carousel-wrap{margin-top:30px}
+      .carousel{padding:0 22px 4px}
+      .carousel figure{flex-basis:82%;height:388px}
+      .portrait{height:516px;margin-bottom:17px}
+      .profile-name{font-size:34px;margin-bottom:9px}
+      .profile-copy{font-size:10.25px}
+      .countdown-bg{min-height:510px}
+      .countdown h2{font-size:40px}
+      .counter{gap:7px;margin-top:22px;width:100%}
+      .counter-item{padding:15px 4px}
+      .counter-item strong{font-size:28px}
+      .event-card,.gift-box,.form,.wish-list{max-width:100%}
+      .event-card{padding:21px 18px;margin-top:18px}
+      .event-grid{gap:9px;margin:18px 0 20px}
+      .event-time strong{font-size:20px}
+      .venue{font-size:22px}
+      .form{gap:12px;margin-top:21px}
+      #rsvp .form{gap:14px;margin-top:22px}
+      #rsvp .form > div{gap:6px}
+      #wishes .form > div{gap:6px}
+      .wish-list{margin-top:34px;gap:12px;min-height:88px}
+      .journey-head{margin-bottom:24px}
+      .journey-slider-wrap{margin:0 -22px}
+      .journey-slider{padding:0 22px 6px}
+      .journey-item{flex-basis:86%}
+      .journey-body{padding:17px 16px 19px}
+      .journey-year{font-size:27px}
+      .footer{padding:60px 22px 70px}
+      .footer h2{font-size:40px;margin-bottom:9px}
+      .footer-date{font-size:17px}
+    }
+    @media (max-width:360px){
+      .section{padding:70px 18px 66px}
+      .hero{padding:29px 16px 34px}
+      .hero h1{font-size:46px}
+      h2{font-size:34px}
+      .carousel figure{height:356px}
+      .event-grid{grid-template-columns:1fr;gap:10px}
+      .journey-item{flex-basis:88%}
+    }
+    @media (prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .reveal{transition:none;opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+<main class="site">
+  <section class="hero" id="home">
+    <video autoplay muted loop playsinline poster="assets/hero-poster.jpg" aria-hidden="true">
+      <source src="assets/hero-bg.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-content reveal show">
+      <div class="hero-kicker">The Wedding of</div>
+      <h1>Farrel &amp; Ica</h1>
+      <div class="hero-date">Minggu, 13 September 2026</div>
+      <div class="guest-card">
+        <small>Dear</small>
+        <div class="guest-name" id="guestName">Tamu Undangan</div>
+      </div>
+      <a class="btn" href="#verse">Let’s Roll <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section class="section section-dark verse-section" id="verse">
+    <div class="reveal greeting-section">
+      <p class="eyebrow">Ar-Rum · 21</p>
+      <p class="bismillah">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+      <p class="verse">“Dan di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir.”</p>
+      <div class="verse-ref">QS. Ar-Rum: 21</div>
+    </div>
+    <div class="carousel-wrap reveal">
+      <div class="carousel" id="galleryCarousel" aria-label="Galeri pre-wedding">
+        <figure><img loading="lazy" src="assets/gallery-01.webp" alt="Farrel dan Ica" /></figure>
+        <figure><img loading="lazy" src="assets/gallery-02.webp" alt="Farrel dan Ica" /></figure>
+        <figure><img loading="lazy" src="assets/gallery-03.webp" alt="Farrel dan Ica" /></figure>
+        <figure><img loading="lazy" src="assets/gallery-04.webp" alt="Farrel dan Ica" /></figure>
+        <figure><img loading="lazy" src="assets/gallery-05.webp" alt="Farrel dan Ica" /></figure>
+        <figure><img loading="lazy" src="assets/gallery-06.webp" alt="Farrel dan Ica" /></figure>
+        <figure><img loading="lazy" src="assets/gallery-07.webp" alt="Farrel dan Ica" /></figure>
+        <figure><img loading="lazy" src="assets/gallery-08.webp" alt="Farrel dan Ica" /></figure>
+      </div>
+      <div class="dots" id="galleryDots"></div>
+    </div>
+  </section>
+
+  <section class="section section-warm" id="couple">
+    <div class="rule reveal"><span>The Bride &amp; Groom</span></div>
+    <article class="profile reveal">
+      <div class="portrait"><img loading="lazy" src="assets/groom.webp" alt="Farrel Baihaqi Rosano" /></div>
+      <p class="eyebrow">The Groom</p>
+      <h2 class="profile-name">Farrel Baihaqi Rosano</h2>
+      <p class="profile-copy">Putra Pertama dari<br><strong>Bapak Ari Rosano Fajari</strong> &amp; <strong>Ibu Intan M.</strong></p>
+    </article>
+    <div class="amp reveal">&amp;</div>
+    <article class="profile reveal">
+      <div class="portrait"><img loading="lazy" src="assets/bride.webp" alt="Rahmatunisa Aurelia Andaresta" /></div>
+      <p class="eyebrow">The Bride</p>
+      <h2 class="profile-name">Rahmatunisa Aurelia Andaresta</h2>
+      <p class="profile-copy">Putri Pertama dari<br><strong>Bapak Luly Yuliansyah</strong> &amp; <strong>Ibu Uus S.</strong></p>
+    </article>
+  </section>
+
+  <section class="section countdown-bg" id="countdown">
+    <div class="countdown reveal">
+      <p class="eyebrow">Countdown</p>
+      <h2>13 September 2026</h2>
+      <div class="counter" aria-label="Hitung mundur menuju pernikahan">
+        <div class="counter-item"><strong id="days">00</strong><span>Hari</span></div>
+        <div class="counter-item"><strong id="hours">00</strong><span>Jam</span></div>
+        <div class="counter-item"><strong id="minutes">00</strong><span>Menit</span></div>
+        <div class="counter-item"><strong id="seconds">00</strong><span>Detik</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="location">
+    <div class="reveal">
+      <p class="eyebrow">Location</p>
+      <h2>Wedding Event</h2>
+      <p>Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan menjadi bagian dari hari bahagia kami.</p>
+      <div class="event-card">
+        <div class="event-grid" style="grid-template-columns:1fr;max-width:200px;margin-left:auto;margin-right:auto">
+          <div class="event-time"><span>Resepsi</span><strong>11.00–14.00</strong></div>
+        </div>
+        <div class="venue">RM. Saung Ema</div>
+        <p>Jalan RA Moetarsih, Kuningan, Kec. Kuningan, Kabupaten Kuningan, Jawa Barat 45511</p>
+        <a class="btn btn-solid btn-wide" href="https://www.google.com/maps/search/?api=1&query=Jalan%20RA%20Moetarsih%2C%20Kuningan%2C%20Kec.%20Kuningan%2C%20Kabupaten%20Kuningan%2C%20Jawa%20Barat%2045511" target="_blank" rel="noopener">Buka Lokasi</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-warm" id="rsvp">
+    <div class="reveal">
+      <div class="rule"><span>RSVP</span></div>
+      <p>Bagi tamu undangan yang akan hadir di acara pernikahan kami, silakan mengisi konfirmasi kehadiran melalui form berikut.</p>
+      <form class="form" id="rsvpForm">
+        <div>
+          <label for="rsvpName">Nama</label>
+          <input id="rsvpName" name="name" autocomplete="name" required placeholder="Nama Anda" />
+        </div>
+        <div>
+          <label>Kehadiran</label>
+          <div class="radio-row">
+            <label class="radio-card"><input type="radio" name="attendance" value="Hadir" required><span>Hadir</span></label>
+            <label class="radio-card"><input type="radio" name="attendance" value="Tidak Hadir" required><span>Tidak Hadir</span></label>
+          </div>
+        </div>
+        <div>
+          <label for="guestCount">Jumlah Tamu</label>
+          <select id="guestCount" name="guestCount" required>
+            <option value="1">1 Tamu</option>
+            <option value="2">2 Tamu</option>
+            <option value="3">3 Tamu</option>
+            <option value="4">4 Tamu</option>
+            <option value="5">5 Tamu</option>
+            <option value="6+">Lebih dari 5 Tamu</option>
+          </select>
+        </div>
+        <button class="btn btn-solid btn-wide" type="submit">Kirim</button>
+      </form>
+      <div class="toast" id="rsvpToast">Terima kasih. Konfirmasi kehadiran Anda sudah tersimpan di perangkat ini.</div>
+          </div>
+  </section>
+
+  <section class="section section-dark" id="gift">
+    <div class="reveal">
+      <p class="eyebrow">Wedding Gift</p>
+      <h2>Tanda Kasih</h2>
+      <p>Kehadiran serta doa restu Bapak/Ibu/Saudara/i merupakan kebahagiaan yang sangat berarti bagi kami. Bagi yang berkenan menyampaikan tanda kasih, kami menerimanya dengan penuh syukur dan terima kasih.</p>
+      <div class="gift-box">
+        <button class="btn btn-wide" id="toggleGift" type="button">Lihat Rekening</button>
+        <div class="account" id="accountBox">
+          <div class="bank">BCA</div>
+          <div class="account-number" id="accountNumber">2991379675</div>
+          <div class="account-name">a.n. Rahmatunisa Aurelia Andaresta</div>
+          <button class="btn copy-link" id="copyAccount" type="button">Salin Nomor Rekening</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-warm" id="wishes">
+    <div class="reveal">
+      <div class="rule"><span>Ucapan &amp; Doa</span></div>
+      <p>Tuliskan harapan dan doa terbaik Bapak/Ibu/Saudara/i untuk kedua mempelai di kolom berikut.</p>
+      <form class="form" id="wishForm">
+        <div>
+          <label for="wishName">Nama</label>
+          <input id="wishName" name="name" required placeholder="Nama Anda" />
+        </div>
+        <div>
+          <label for="wishText">Ucapan</label>
+          <textarea id="wishText" name="message" required placeholder="Tuliskan ucapan dan doa terbaik..."></textarea>
+        </div>
+        <button class="btn btn-solid btn-wide" type="submit">Kirim</button>
+      </form>
+      <div class="wish-list" id="wishList"></div>
+    </div>
+  </section>
+
+  <section class="section section-dark" id="journey">
+    <div class="reveal journey-head">
+      <p class="eyebrow">Our Journey</p>
+      <h2>Cerita Kami</h2>
+    </div>
+
+    <div class="journey-slider-wrap reveal">
+      <div class="journey-slider" id="journeySlider" aria-label="Perjalanan cinta Farrel dan Ica">
+        <article class="journey-item">
+          <div class="journey-photo"><img loading="lazy" src="assets/journey-2021.webp" alt="Perjalanan Farrel dan Ica tahun 2021"></div>
+          <div class="journey-body">
+            <div class="journey-year">2021</div>
+            <p class="journey-copy">Berawal dari social media, percakapan sederhana membawa kami saling mengenal.</p>
+          </div>
+        </article>
+
+        <article class="journey-item">
+          <div class="journey-photo"><img loading="lazy" src="assets/journey-2022.webp" alt="Perjalanan Farrel dan Ica tahun 2022"></div>
+          <div class="journey-body">
+            <div class="journey-year">2022</div>
+            <p class="journey-copy">Dari perkenalan sederhana, kami sepakat memulai cerita sebagai sepasang kekasih.</p>
+          </div>
+        </article>
+
+        <article class="journey-item">
+          <div class="journey-photo"><img loading="lazy" src="assets/journey-2023-2025.webp" alt="Perjalanan Farrel dan Ica 2023 sampai 2025"></div>
+          <div class="journey-body">
+            <div class="journey-year">2023–2025</div>
+            <p class="journey-copy">Meskipun terpisah jarak, kami belajar percaya, bertahan, dan saling menguatkan.</p>
+          </div>
+        </article>
+
+        <article class="journey-item">
+          <div class="journey-photo"><img loading="lazy" src="assets/journey-mar-2026.webp" alt="Pertunangan Farrel dan Ica Maret 2026"></div>
+          <div class="journey-body">
+            <div class="journey-year">Maret 2026</div>
+            <p class="journey-copy">Satu langkah lebih dekat, kami mengikat komitmen menuju masa depan.</p>
+          </div>
+        </article>
+
+        <article class="journey-item">
+          <div class="journey-photo"><img loading="lazy" src="assets/journey-sep-2026.webp" alt="Pernikahan Farrel dan Ica September 2026"></div>
+          <div class="journey-body">
+            <div class="journey-year">September 2026</div>
+            <p class="journey-copy">Akhirnya, kami memilih selamanya dan memulai babak baru sebagai keluarga.</p>
+          </div>
+        </article>
+      </div>
+      <div class="dots" id="journeyDots"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p class="eyebrow">Terima Kasih</p>
+    <h2>Farrel &amp; Ica</h2>
+    <p class="footer-date">13 · 09 · 2026</p>
+  </footer>
+</main>
+
+<script>
+  // Dynamic guest name: use ?to=Nama%20Tamu
+  const params = new URLSearchParams(location.search);
+  const guest = params.get('to');
+  if (guest) {
+    document.getElementById('guestName').textContent = guest;
+    document.getElementById('rsvpName').value = guest;
+    document.getElementById('wishName').value = guest;
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('show');
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Countdown to 13 September 2026, 08:00 WIB
+  const target = new Date('2026-09-13T08:00:00+07:00').getTime();
+  const pad = n => String(Math.max(0,n)).padStart(2,'0');
+  function updateCountdown(){
+    const diff = Math.max(0, target - Date.now());
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    document.getElementById('days').textContent = pad(days);
+    document.getElementById('hours').textContent = pad(hours);
+    document.getElementById('minutes').textContent = pad(minutes);
+    document.getElementById('seconds').textContent = pad(seconds);
+  }
+  updateCountdown(); setInterval(updateCountdown,1000);
+
+  // Gallery dots + autoplay
+  const carousel = document.getElementById('galleryCarousel');
+  const slides = [...carousel.querySelectorAll('figure')];
+  const dots = document.getElementById('galleryDots');
+  slides.forEach((_,i) => {
+    const d=document.createElement('span'); d.className='dot'+(i===0?' active':''); dots.appendChild(d);
+  });
+  const dotEls=[...dots.children];
+  function activeIndex(){
+    const center = carousel.scrollLeft + carousel.clientWidth/2;
+    let best=0,dist=Infinity;
+    slides.forEach((s,i)=>{const c=s.offsetLeft+s.offsetWidth/2; const d=Math.abs(c-center); if(d<dist){dist=d;best=i}});
+    dotEls.forEach((d,i)=>d.classList.toggle('active',i===best)); return best;
+  }
+  carousel.addEventListener('scroll',()=>requestAnimationFrame(activeIndex),{passive:true});
+  let galleryTimer=setInterval(()=>{
+    if(document.hidden) return;
+    const i=(activeIndex()+1)%slides.length;
+    carousel.scrollTo({left:slides[i].offsetLeft-26,behavior:'smooth'});
+  },3600);
+  carousel.addEventListener('pointerdown',()=>clearInterval(galleryTimer),{once:true});
+
+
+
+  // Journey dots + autoplay
+  const journeySlider = document.getElementById('journeySlider');
+  const journeySlides = [...journeySlider.querySelectorAll('.journey-item')];
+  const journeyDots = document.getElementById('journeyDots');
+  journeySlides.forEach((_,i) => {
+    const d=document.createElement('span'); d.className='dot'+(i===0?' active':''); journeyDots.appendChild(d);
+  });
+  const journeyDotEls=[...journeyDots.children];
+  function activeJourneyIndex(){
+    const center = journeySlider.scrollLeft + journeySlider.clientWidth/2;
+    let best=0,dist=Infinity;
+    journeySlides.forEach((s,i)=>{const c=s.offsetLeft+s.offsetWidth/2; const d=Math.abs(c-center); if(d<dist){dist=d;best=i}});
+    journeyDotEls.forEach((d,i)=>d.classList.toggle('active',i===best)); return best;
+  }
+  journeySlider.addEventListener('scroll',()=>requestAnimationFrame(activeJourneyIndex),{passive:true});
+  let journeyTimer=setInterval(()=>{
+    if(document.hidden) return;
+    const i=(activeJourneyIndex()+1)%journeySlides.length;
+    journeySlider.scrollTo({left:journeySlides[i].offsetLeft-26,behavior:'smooth'});
+  },4200);
+  journeySlider.addEventListener('pointerdown',()=>clearInterval(journeyTimer),{once:true});
+
+  // RSVP static prototype
+  const rsvpForm=document.getElementById('rsvpForm');
+  rsvpForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    const data=Object.fromEntries(new FormData(rsvpForm).entries());
+    localStorage.setItem('farrelIcaRSVP',JSON.stringify({...data,createdAt:new Date().toISOString()}));
+    document.getElementById('rsvpToast').classList.add('show');
+  });
+
+  // Gift reveal + copy
+  const accountBox=document.getElementById('accountBox');
+  document.getElementById('toggleGift').addEventListener('click',()=>{
+    accountBox.classList.toggle('show');
+    document.getElementById('toggleGift').textContent=accountBox.classList.contains('show')?'Sembunyikan Rekening':'Lihat Rekening';
+  });
+  document.getElementById('copyAccount').addEventListener('click',async e=>{
+    await navigator.clipboard.writeText(document.getElementById('accountNumber').textContent.trim());
+    e.currentTarget.textContent='Tersalin'; setTimeout(()=>e.currentTarget.textContent='Salin Nomor Rekening',1800);
+  });
+
+  // Wishes saved locally for prototype
+  const wishForm=document.getElementById('wishForm');
+  const wishList=document.getElementById('wishList');
+  const defaults=[
+    {name:'Keluarga & Sahabat',message:'Semoga menjadi keluarga sakinah, mawaddah, warahmah dan selalu dilimpahi kebahagiaan.'}
+  ];
+  function loadWishes(){
+    const stored=JSON.parse(localStorage.getItem('farrelIcaWishes')||'[]');
+    wishList.innerHTML='';
+    [...stored,...defaults].forEach(w=>{
+      const item=document.createElement('div'); item.className='wish';
+      const name=document.createElement('strong'); name.textContent=w.name;
+      const msg=document.createElement('p'); msg.textContent=w.message;
+      item.append(name,msg); wishList.appendChild(item);
+    });
+  }
+  wishForm.addEventListener('submit',e=>{
+    e.preventDefault();
+    const fd=new FormData(wishForm); const w={name:fd.get('name'),message:fd.get('message')};
+    const stored=JSON.parse(localStorage.getItem('farrelIcaWishes')||'[]');
+    stored.unshift(w); localStorage.setItem('farrelIcaWishes',JSON.stringify(stored));
+    wishForm.querySelector('textarea').value=''; loadWishes();
+  });
+  loadWishes();
+</script>
+</body>
+</html>
